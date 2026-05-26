@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1208" />
+  <title>一起喝点</title>
+  <script type="module" crossorigin src="./assets/index-Boxxzk2Y.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-AwTO6Ba6.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== 暖色酒吧风格 ===== */
+    :root {
+      --gold: #d4a574;
+      --gold-light: #e8c9a0;
+      --gold-dark: #b8956c;
+      --amber: #c8956c;
+      --bg-dark: #1a1208;
+      --bg-card: rgba(42, 35, 22, 0.92);
+      --bg-elevated: rgba(58, 48, 30, 0.95);
+      --text-primary: #f5f0e8;
+      --text-secondary: #c4b8a4;
+      --text-muted: #8a7c6a;
+      --border: rgba(212, 165, 116, 0.15);
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+
+    * { -webkit-font-smoothing: antialiased; }
+
+    /* 整体背景 */
+    html, body {
+      background: var(--bg-dark) !important;
+      color: var(--text-primary) !important;
+      font-family: 'Inter', -apple-system, sans-serif !important;
+    }
+
+    .page-container {
+      background: linear-gradient(180deg, #1a1208 0%, #241a0e 50%, #1a1208 100%) !important;
+    }
+
+    /* ===== 导航栏 ===== */
+    .nav-bar .nav-title {
+      font-family: 'Playfair Display', serif !important;
+      font-size: 24px !important;
+      font-weight: 700 !important;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--amber)) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      letter-spacing: 1px !important;
+    }
+    .nav-bar .nav-actions {
+      color: var(--gold) !important;
+    }
+
+    /* ===== 地图切换栏 ===== */
+    .map-toggle-bar .toggle-switch {
+      background: var(--bg-elevated) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 25px !important;
+    }
+    .map-toggle-bar .toggle-btn {
+      color: var(--text-muted) !important;
+      font-weight: 500 !important;
+      transition: all 0.3s ease !important;
+    }
+    .map-toggle-bar .toggle-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--amber)) !important;
+      color: var(--bg-dark) !important;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3) !important;
+    }
+
+    /* ===== 位置信息 ===== */
+    .location-info .loc-icon { color: var(--gold) !important; }
+    .location-info .loc-text { color: var(--text-muted) !important; }
+
+    /* ===== 类型筛选 ===== */
+    .type-chip {
+      background: var(--bg-elevated) !important;
+      color: var(--text-secondary) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 20px !important;
+      font-weight: 500 !important;
+      transition: all 0.2s ease !important;
+    }
+    .type-chip.active {
+      background: linear-gradient(135deg, var(--gold), var(--amber)) !important;
+      color: var(--bg-dark) !important;
+      border-color: var(--gold) !important;
+      box-shadow: 0 4px 12px rgba(212, 165, 116, 0.35) !important;
+    }
+    .type-chip:active {
+      transform: scale(0.96);
+    }
+
+    /* ===== 地图容器 ===== */
+    .map-container {
+      background: #2a2014 !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 24px !important;
+      box-shadow: 0 12px 40px var(--shadow) !important;
+      overflow: hidden !important;
+    }
+    .map-bg {
+      background: linear-gradient(135deg, #2a2014 0%, #342818 100%) !important;
+    }
+    .map-bg .map-grid {
+      stroke: rgba(212, 165, 116, 0.12) !important;
+    }
+
+    /* ===== 定位点 ===== */
+    .my-loc-dot {
+      background: var(--gold) !important;
+      border: 3px solid #fff !important;
+      box-shadow: 0 0 0 6px rgba(212, 165, 116, 0.25), 0 2px 10px rgba(0,0,0,0.3) !important;
+    }
+    .my-loc-pulse {
+      background: rgba(212, 165, 116, 0.1) !important;
+    }
+    .my-loc-label {
+      color: var(--gold) !important;
+      background: rgba(212, 165, 116, 0.15) !important;
+      border: 1px solid rgba(212, 165, 116, 0.2) !important;
+    }
+
+    /* ===== 酒吧标记 ===== */
+    .bar-marker .marker-icon {
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)) !important;
+    }
+    .marker-price {
+      background: rgba(26, 18, 8, 0.95) !important;
+      color: var(--gold) !important;
+      border: 1px solid rgba(212, 165, 116, 0.3) !important;
+      font-weight: 600 !important;
+    }
+    .marker-qing .marker-ripple { background: var(--gold) !important; }
+    .marker-disco .marker-ripple { background: #e8789a !important; }
+    .marker-whisky .marker-ripple { background: #c4956a !important; }
+    .marker-live .marker-ripple { background: #9a78c8 !important; }
+    .marker-home .marker-ripple { background: #68c49a !important; }
+    .marker-craft .marker-ripple { background: #d4a574 !important; }
+
+    /* ===== 酒友标记 ===== */
+    .mate-avatar {
+      border: 3px solid var(--bg-dark) !important;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+    }
+    .mate-avatar-wrap.male {
+      filter: drop-shadow(0 0 8px rgba(100, 160, 220, 0.5)) !important;
+    }
+    .mate-avatar-wrap.female {
+      filter: drop-shadow(0 0 8px rgba(232, 120, 154, 0.5)) !important;
+    }
+
+    /* ===== 酒吧卡片 ===== */
+    .bar-card {
+      background: var(--bg-card) !important;
+      backdrop-filter: blur(20px) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3) !important;
+      transition: all 0.3s ease !important;
+      overflow: hidden !important;
+    }
+    .bar-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .bar-card:active {
+      transform: scale(0.98);
+    }
+    .bar-card:active::before {
+      opacity: 1;
+    }
+    .bar-card .bar-name {
+      color: var(--text-primary) !important;
+      font-weight: 600 !important;
+      font-size: 16px !important;
+    }
+    .bar-card .bar-type {
+      color: var(--gold) !important;
+      background: rgba(212, 165, 116, 0.12) !important;
+      border: 1px solid rgba(212, 165, 116, 0.2) !important;
+      font-weight: 500 !important;
+    }
+    .bar-card .bar-distance {
+      color: var(--text-muted) !important;
+    }
+    .bar-card .bar-rating {
+      color: var(--gold) !important;
+    }
+    .bar-card .bar-price {
+      color: var(--gold-light) !important;
+    }
+
+    /* ===== 底部导航 ===== */
+    .tab-bar {
+      background: rgba(26, 18, 8, 0.95) !important;
+      backdrop-filter: blur(20px) !important;
+      border-top: 1px solid var(--border) !important;
+    }
+    .tab-bar .tab-item {
+      color: var(--text-muted) !important;
+      transition: all 0.2s ease !important;
+    }
+    .tab-bar .tab-item:active {
+      transform: scale(0.9);
+    }
+    .tab-bar .tab-item.active {
+      color: var(--gold) !important;
+    }
+    .tab-bar .tab-item.active .tab-icon {
+      color: var(--gold) !important;
+    }
+
+    /* ===== 浮动按钮 ===== */
+    .fab {
+      background: linear-gradient(135deg, var(--gold), var(--amber)) !important;
+      box-shadow: 0 8px 24px rgba(212, 165, 116, 0.35) !important;
+      transition: all 0.2s ease !important;
+    }
+    .fab:active {
+      transform: scale(0.92) !important;
+      box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3) !important;
+    }
+
+    /* ===== 搜索框 ===== */
+    .search-bar {
+      background: var(--bg-elevated) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2) !important;
+    }
+    .search-bar input {
+      color: var(--text-primary) !important;
+      font-weight: 400 !important;
+    }
+    .search-bar input::placeholder {
+      color: var(--text-muted) !important;
+    }
+
+    /* ===== 标签 ===== */
+    .tag {
+      background: rgba(212, 165, 116, 0.1) !important;
+      color: var(--gold) !important;
+      border: 1px solid rgba(212, 165, 116, 0.15) !important;
+    }
+
+    /* ===== 通用卡片 ===== */
+    .glass-card, .card {
+      background: var(--bg-card) !important;
+      backdrop-filter: blur(20px) !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25) !important;
+    }
+
+    /* ===== 按钮 ===== */
+    .btn-primary, .btn-main {
+      background: linear-gradient(135deg, var(--gold), var(--amber)) !important;
+      color: var(--bg-dark) !important;
+      font-weight: 600 !important;
+      box-shadow: 0 6px 20px rgba(212, 165, 116, 0.3) !important;
+      transition: all 0.2s ease !important;
+    }
+    .btn-primary:active, .btn-main:active {
+      transform: scale(0.96) !important;
+    }
+    .btn-secondary {
+      background: var(--bg-elevated) !important;
+      color: var(--gold) !important;
+      border: 1px solid var(--border) !important;
+    }
+
+    /* ===== 文字颜色 ===== */
+    .text-primary { color: var(--text-primary) !important; }
+    .text-secondary { color: var(--text-secondary) !important; }
+    .text-muted { color: var(--text-muted) !important; }
+
+    /* ===== 滚动条 ===== */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+    /* ===== 动画 ===== */
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .bar-card .bar-name {
+      background: linear-gradient(90deg, var(--text-primary), var(--gold-light), var(--text-primary));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ===== 暗色元素全局覆盖 ===== */
+    [style*="background:#0f1115"], [style*="background: #0f1115"] {
+      background: var(--bg-card) !important;
+    }
+    [style*="background:#1a1d25"], [style*="background: #1a1d25"] {
+      background: var(--bg-elevated) !important;
+    }
+    [style*="color:#889"], [style*="color: #889"] {
+      color: var(--text-muted) !important;
+    }
+    [style*="color:#fff"], [style*="color: #fff"] {
+      color: var(--text-primary) !important;
+    }
+    [style*="color:#d6b36a"], [style*="color: #d6b36a"] {
+      color: var(--gold) !important;
+    }
+
+    /* ===== 页面过渡效果 ===== */
+    .page-container > * {
+      animation: fadeInUp 0.4s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+</body>
+</html>
